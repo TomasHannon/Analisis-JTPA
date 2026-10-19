@@ -68,9 +68,6 @@ modelsummary(
   gof_map = c("nobs", "adj.r.squared"))
 
 
-
-#falta lo mismo para hombres y mujeres
-
 #Modelo Log-Lin
 ejercicio1.1 <- lm(log_ingresos ~ jtpa_training, data = subset(jtpa_2))
 summary(ejercicio1.1)
@@ -263,14 +260,14 @@ iv <- ivreg(log_ingresos ~ jtpa_training + secund_compl + black + hispanic +
 
 #Separando por sexos
 iv_m <- ivreg(log_ingresos ~ jtpa_training + secund_compl + black + hispanic + 
-              married + wkless13 + age2225 + age2629 + age3035 + age3644 + age4554 + afdc| 
-              jtpa_offer + secund_compl + black + hispanic + 
-              married + wkless13 + age2225 + age2629 + age3035 + age3644 + age4554 + afdc, data = subset(jtpa_2, sex == 1))
+                married + wkless13 + age2225 + age2629 + age3035 + age3644 + age4554 + afdc| 
+                jtpa_offer + secund_compl + black + hispanic + 
+                married + wkless13 + age2225 + age2629 + age3035 + age3644 + age4554 + afdc, data = subset(jtpa_2, sex == 1))
 
 iv_h <- ivreg(log_ingresos ~ jtpa_training + secund_compl + black + hispanic + 
-                  married + wkless13 + age2225 + age2629 + age3035 + age3644 + age4554 | 
-                  jtpa_offer + secund_compl + black + hispanic + 
-                  married + wkless13 + age2225 + age2629 + age3035 + age3644 + age4554, data = subset(jtpa_2, sex == 0))
+                married + wkless13 + age2225 + age2629 + age3035 + age3644 + age4554 | 
+                jtpa_offer + secund_compl + black + hispanic + 
+                married + wkless13 + age2225 + age2629 + age3035 + age3644 + age4554, data = subset(jtpa_2, sex == 0))
 
 #Tablas ivreg
 modelsummary(
@@ -337,5 +334,5 @@ modelsummary(
     "age3035" = "Enter 30 y 35 años",
     "age3644" = "Entre 35 y 44 años",
     "age4554" = "Entre 45 y 54 años",
-  "afdc" = "AFDC"),
+    "afdc" = "AFDC"),
   gof_map = c("nobs", "adj.r.squared"))
